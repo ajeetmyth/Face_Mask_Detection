@@ -1,0 +1,38 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Model & large files (use Git LFS if needed)
+*.h5
+*.pkl
+*.ckpt
+*.tflite
+*.pb
+
+# Dataset files
+*.csv
+*.zip
+*.tar.gz
+*.jpg
+*.png
+
+# IDE specific files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+venv/ 

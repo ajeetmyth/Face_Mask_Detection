@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Webcam Detection</title>
+    <script>
+        async function startWebcam() {
+            await fetch('/start_video', { method: 'POST' });
+            document.getElementById('webcam-feed').src = '/video_feed';
+        }
+
+        async function stopWebcam() {
+            document.getElementById('webcam-feed').src = '';
+            await fetch('/stop_video', { method: 'POST' });
+        }
+
+        async function captureImage() {
+            const resp = await fetch('/capture', { method: 'POST' });
+            const data = await resp.json();
+            if (data.success) {
+                document.getElementById('capture-result').textContent = "Prediction: " + data.label;
+                document.getElementById('captured-img').src = '/' + data.image_path;
+            } else {
+                alert("Capture failed: " + data.message);
+            }
+        }
+
+        window.onbeforeunload = stopWebcam;
+    </script>
+</head>
+<body onload="startWebcam()">
+    <h1>Live Webcam Detection</h1>
+    <img id="webcam-feed" width="640" height="480">
+    <br><br>
+    <button onclick="captureImage()">Capture & Save</button>
+    <button onclick="stopWebcam()">Stop Webcam</button>
+
+    <p id="capture-result"></p>
+    <img id="captured-img" width="300">
+</body>
+</html>
